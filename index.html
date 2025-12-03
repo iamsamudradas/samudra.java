@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Java Concept Tree</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 55%, #000 100%);
+      color: #e5e7eb;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .wrapper {
+      max-width: 900px;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 16px;
+      padding: 24px 24px 32px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #9ca3af;
+      margin-top: 6px;
+    }
+
+    .tree {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      margin-top: 8px;
+    }
+
+    .level {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      position: relative;
+    }
+
+    .node {
+      min-width: 220px;
+      max-width: 260px;
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 14px;
+      padding: 14px 16px 14px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .node::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.09;
+      background: radial-gradient(circle at top left, #ffffff, transparent 60%);
+      pointer-events: none;
+    }
+
+    .node-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .node-tag {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .node-body {
+      font-size: 13px;
+      color: #d1d5db;
+      line-height: 1.4;
+      margin-top: 4px;
+    }
+
+    .node-list {
+      margin-top: 6px;
+      padding-left: 16px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .node-list li {
+      margin: 2px 0;
+    }
+
+    /* Colors for different node types */
+    .pkg    { border-color: #38bdf8; }
+    .pkg .node-title { color: #38bdf8; }
+    .pkg .node-tag   { color: #38bdf8; }
+
+    .cls    { border-color: #22c55e; }
+    .cls .node-title { color: #22c55e; }
+    .cls .node-tag   { color: #22c55e; }
+
+    .method { border-color: #f97316; }
+    .method .node-title { color: #f97316; }
+    .method .node-tag   { color: #f97316; }
+
+    .obj    { border-color: #a855f7; }
+    .obj .node-title { color: #a855f7; }
+    .obj .node-tag   { color: #a855f7; }
+
+    /* Connecting lines (vertical) */
+    .connector {
+      width: 2px;
+      height: 22px;
+      background: linear-gradient(to bottom, #4b5563, transparent);
+      margin: -8px 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .wrapper {
+        padding: 18px 14px 24px;
+      }
+      .title {
+        font-size: 22px;
+      }
+      .node {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header class="header">
+      <div class="title">Java Concept Tree</div>
+      <div class="subtitle">
+        From <strong>package</strong> → <strong>class</strong> → <strong>method</strong> → <strong>object</strong>
+      </div>
+    </header>
+
+    <main class="tree">
+
+      <!-- PACKAGE LEVEL -->
+      <section class="level">
+        <div class="node pkg">
+          <div class="node-title">
+            PACKAGE
+            <span class="node-tag">Namespace</span>
+          </div>
+          <div class="node-body">
+            Used to group related classes and interfaces under a common name.
+          </div>
+          <ul class="node-list">
+            <li>Example: <code>java.util</code>, <code>java.io</code></li>
+            <li>Helps organize code and avoid name conflicts</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="connector"></div>
+
+      <!-- CLASS LEVEL -->
+      <section class="level">
+        <div class="node cls">
+          <div class="node-title">
+            CLASS TYPES
+            <span class="node-tag">Blueprints</span>
+          </div>
+          <div class="node-body">
+            A class defines the structure and behavior of objects.
+          </div>
+          <ul class="node-list">
+            <li><strong>Normal Class</strong> – regular class with fields &amp; methods</li>
+            <li><strong>Abstract Class</strong> – cannot be instantiated; may have abstract + concrete methods</li>
+            <li><strong>Interface</strong> – contract with abstract / default / static methods</li>
+            <li><strong>Enum</strong> – special class for fixed constant values</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="connector"></div>
+
+      <!-- METHOD LEVEL -->
+      <section class="level">
+        <div class="node method">
+          <div class="node-title">
+            METHOD
+            <span class="node-tag">Behavior</span>
+          </div>
+          <div class="node-body">
+            Block of code inside a class that performs a specific action.
+          </div>
+          <ul class="node-list">
+            <li><strong>Constructor</strong> – initializes a new object</li>
+            <li><strong>Instance Method</strong> – requires an object to be called</li>
+            <li><strong>Static Method</strong> – belongs to the class, no object needed</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="connector"></div>
+
+      <!-- OBJECT LEVEL -->
+      <section class="level">
+        <div class="node obj">
+          <div class="node-title">
+            OBJECT
+            <span class="node-tag">Instance</span>
+          </div>
+          <div class="node-body">
+            A real, usable instance of a class created at runtime.
+          </div>
+          <ul class="node-list">
+            <li>Created using <code>new</code>, e.g. <code>Car c = new Car();</code></li>
+            <li>Has its own state (fields) and behavior (methods)</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>
